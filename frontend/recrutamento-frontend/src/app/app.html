@@ -1,0 +1,40 @@
+<div class="container">
+
+  <header>
+    <h1>Recrutamento Interno</h1>
+    <p class="subtitulo">Confira as vagas disponíveis</p>
+  </header>
+
+  <div *ngIf="vagas().length === 0" class="sem-vagas">
+    Nenhuma vaga disponível no momento.
+  </div>
+
+  <div class="vaga" *ngFor="let vaga of vagas()">
+
+    <div class="vaga-header">
+      <h2>{{ vaga.titulo }}</h2>
+      <span class="status">{{ vaga.status }}</span>
+    </div>
+
+    <p>
+      <strong>Descrição:</strong><br>
+      {{ vaga.descricao }}
+    </p>
+
+    <p>
+      <strong>Requisitos:</strong><br>
+      {{ vaga.requisitos }}
+    </p>
+
+    <p>
+      <strong>Departamento:</strong>
+      {{ vaga.departamento }}
+    </p>
+
+    <button (click)="candidatar(vaga.id)">
+      Candidatar-se
+    </button>
+
+  </div>
+
+</div>

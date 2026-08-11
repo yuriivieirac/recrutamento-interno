@@ -2,9 +2,13 @@
 
 Projeto desenvolvido para o desafio técnico de Desenvolvedor Java Pleno.
 
-A aplicação é uma API para gerenciamento de vagas internas, permitindo cadastro de usuários, criação de vagas e candidaturas.
+A aplicação permite o gerenciamento de vagas internas, cadastro de usuários
+e candidaturas, utilizando Spring Boot no backend e Angular no frontend.
 
 ## Tecnologias
+
+### Backend
+
 - Java 17
 - Spring Boot
 - Spring Data JPA
@@ -13,7 +17,16 @@ A aplicação é uma API para gerenciamento de vagas internas, permitindo cadast
 - Maven
 - Lombok
 
+### Frontend
+
+- Angular
+- TypeScript
+- HTML
+- CSS
+- Angular HttpClient
+
 ## Funcionalidades
+
 - Cadastro de usuários
 - Login
 - Senhas criptografadas com BCrypt
@@ -22,17 +35,44 @@ A aplicação é uma API para gerenciamento de vagas internas, permitindo cadast
 - Candidatura em vagas
 - Validação de candidatura duplicada
 - Consulta de candidaturas
-- Tratamento de exceções
+- Tratamento global de exceções
+- Listagem de vagas no frontend
+- Integração entre Angular e API REST Spring Boot
+
+## Estrutura do projeto
+
+```text
+teste-pacto/
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── mvnw
+│
+├── frontend/
+│   └── recrutamento-frontend/
+│       ├── src/
+│       ├── package.json
+│       └── angular.json
+│
+└── README.md
 
 ## Banco de dados
+
 O projeto utiliza PostgreSQL.
 
 Crie o banco:
+
 ```sql
 CREATE DATABASE recrutamento_db;
 ```
 
-Depois configure o arquivo `src/main/resources/application.properties`:
+Depois configure o arquivo:
+
+```text
+backend/src/main/resources/application.properties
+```
+
+Com as seguintes propriedades:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/recrutamento_db
@@ -44,42 +84,87 @@ spring.jpa.show-sql=true
 ```
 
 ## Como executar
-Pré-requisitos:
+
+### Pré-requisitos
+
 - Java 17+
 - PostgreSQL
+- Node.js
+- npm
+- Angular CLI
 
-O projeto possui Maven Wrapper, então não é necessário instalar o Maven.
+### Executando o backend
+
+Acesse a pasta do backend:
+
+```bash
+cd backend
+```
 
 No Windows:
+
 ```bash
 mvnw.cmd spring-boot:run
 ```
 
 No Linux:
+
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Também é possível executar a classe `RecrutamentoApplication.java` pela IDE.
+Também é possível executar a classe `RecrutamentoApplication.java` diretamente pela IDE.
 
-A aplicação será iniciada em:
+O backend será iniciado em:
+
 ```text
 http://localhost:8080
 ```
 
-## Autenticação
+### Executando o frontend
+
+Acesse a pasta do frontend:
+
+```bash
+cd frontend/recrutamento-frontend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Execute a aplicação:
+
+```bash
+ng serve
+```
+
+O frontend estará disponível em:
+
+```text
+http://localhost:4200
+```
+
+O frontend consome a API REST disponibilizada pelo backend.
+
+## Autenticação e autorização
+
 Foi utilizado Spring Security com HTTP Basic.
 
 As senhas são armazenadas utilizando BCrypt.
 
-Existem dois perfis:
+Existem dois perfis de acesso:
 
-**USER**
+### USER
+
 - Consultar vagas
 - Realizar candidaturas
 - Consultar candidaturas
 
-**ADMIN**
+### ADMIN
+
 - Consultar vagas
 - Cadastrar vagas
 - Alterar vagas
@@ -110,7 +195,7 @@ PUT    /api/vagas/{id}
 DELETE /api/vagas/{id}
 ```
 
-POST, PUT e DELETE de vagas são permitidos apenas para o usuário ADMIN.
+POST, PUT e DELETE de vagas são permitidos apenas para usuários ADMIN.
 
 ### Candidaturas
 
@@ -118,11 +203,12 @@ POST, PUT e DELETE de vagas são permitidos apenas para o usuário ADMIN.
 POST /api/candidaturas
 GET  /api/candidaturas/usuario/{usuarioId}
 GET  /api/candidaturas/vaga/{vagaId}
+PUT  /api/candidaturas/{id}/status
 ```
 
-## Organização
+## Arquitetura
 
-O backend foi separado em:
+O backend foi organizado em camadas:
 
 ```text
 Controller
@@ -135,4 +221,7 @@ Config
 Enums
 ```
 
-Foi utilizada uma estrutura em camadas para separar os endpoints, regras de negócio e acesso ao banco de dados.
+Essa separação mantém as responsabilidades de endpoints, regras de negócio e acesso aos dados isoladas, facilitando a manutenção e evolução da aplicação.
+
+No frontend, foi utilizado um service Angular para comunicação com a API REST através do `HttpClient`.
+

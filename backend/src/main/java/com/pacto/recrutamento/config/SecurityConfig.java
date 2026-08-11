@@ -35,7 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/vagas/**"
-                        ).authenticated()
+                        ).permitAll()
 
                         // Somente ADMIN altera vagas
                         .requestMatchers(
